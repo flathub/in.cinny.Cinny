@@ -42,11 +42,13 @@ jobs:
       - name: Install flatpak-node-generator and requirements
         if: steps.is-updated.outputs.updated
         run: |
-          python3 -m pip install pipx
-          python3 -m pip install pipreqs
+          python3 -m pip install pipx pipreqs
           pipreqs flatpak-builder-tools
           python3 -m pip install -r flatpak-builder-tools/requirements.txt
-          cd flatpak-builder-tools/node && pipx install .
+      
+          pipx uninstall flatpak-node-generator || true
+          cd flatpak-builder-tools/node
+          pipx install .
 
       - name: Generate node/cargo sources
         if: steps.is-updated.outputs.updated
