@@ -46,8 +46,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/libvips/libvips
-        tag: v8.18.7
-        commit: 24ad4d042940e6bf99a68871ba886ca8847c9c82
+        tag: v8.19.0
+        commit: 137905684a6826c2a52430a5e513f87f52c524a6
         x-checker-data:
           type: git
           tag-pattern: ^v((?:\d+.)*\d+)$
