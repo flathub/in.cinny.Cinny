@@ -41,12 +41,15 @@ jobs:
 
       - name: Install flatpak-node-generator and requirements
         if: steps.is-updated.outputs.updated
+        env:
+          PIPX_HOME: ${{ runner.temp }}/pipx
+          PIPX_BIN_DIR: ${{ runner.temp }}/pipx/bin
         run: |
-          python3 -m pip install pipx
-          python3 -m pip install pipreqs
+          python3 -m pip install pipx pipreqs
           pipreqs flatpak-builder-tools
           python3 -m pip install -r flatpak-builder-tools/requirements.txt
-          cd flatpak-builder-tools/node && pipx install .
+          pipx install ./flatpak-builder-tools/node
+          echo "$PIPX_BIN_DIR" >> "$GITHUB_PATH"
 
       - name: Generate node/cargo sources
         if: steps.is-updated.outputs.updated
