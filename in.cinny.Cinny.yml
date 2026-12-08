@@ -62,6 +62,7 @@ modules:
         x-checker-data:
           type: git
           tag-pattern: ^v((?:\d+.)*\d+)$
+          is-main-source: true
       - type: patch
         path: 0001-disable-tauri-updater.patch
       - node-sources.json
