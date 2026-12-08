@@ -54,9 +54,18 @@ jobs:
       - name: Generate node/cargo sources
         if: steps.is-updated.outputs.updated
         run: |
+          set -e
           git submodule update --init
-          ver=$(grep release in.cinny.Cinny.appdata.xml | grep -m1 -oP '(?<=version=.)[^"]+')
+
+          # Read the updated Cinny tag from the manifest.
+          ver=$(grep -A 1 'url: https://github.com/cinnyapp/cinny-desktop.git' in.cinny.Cinny.yml | grep -m1 -oP '(?<=tag: v).*')
+          echo "Generating dependencies for Cinny v${ver}"
+
           git clone --recursive -b "v${ver}" --depth=1 https://github.com/cinnyapp/cinny-desktop.git
+
+          # Verify the checked-out version
+          git -C cinny-desktop describe --tags --exact-match
+
           flatpak-builder-tools/cargo/flatpak-cargo-generator.py -o cargo-sources.json cinny-desktop/src-tauri/Cargo.lock
           flatpak-node-generator --no-requests-cache -r -o node-sources.json npm cinny-desktop/package-lock.json
           rm -rf cinny-desktop
