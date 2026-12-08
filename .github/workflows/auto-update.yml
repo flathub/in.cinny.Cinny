@@ -41,16 +41,12 @@ jobs:
 
       - name: Install flatpak-node-generator and requirements
         if: steps.is-updated.outputs.updated
-        env:
-          PIPX_HOME: ${{ runner.temp }}/pipx
-          PIPX_BIN_DIR: ${{ runner.temp }}/pipx/bin
         run: |
-          python3 -m pip install pipx pipreqs
+          python3 -m pip install pipx
+          python3 -m pip install pipreqs
           pipreqs flatpak-builder-tools
           python3 -m pip install -r flatpak-builder-tools/requirements.txt
-      
-          pipx install ./flatpak-builder-tools/node
-          echo "$PIPX_BIN_DIR" >> "$GITHUB_PATH"
+          cd flatpak-builder-tools/node && pipx install .
 
       - name: Generate node/cargo sources
         if: steps.is-updated.outputs.updated
@@ -62,9 +58,21 @@ jobs:
           flatpak-node-generator --no-requests-cache -r -o node-sources.json npm cinny-desktop/package-lock.json
           rm -rf cinny-desktop
           
-      - name: Reset
+      - name: Reset and verify generated sources
         run: |
           git checkout -- ${FLATPAK_ID}.yml *.xml
+
+          echo "Git status:"
+          git status --short
+
+          echo "Generated source differences:"
+          git diff --stat -- cargo-sources.json node-sources.json
+
+          echo "Generated source files:"
+          ls -lh cargo-sources.json node-sources.json
+
+          echo "Checking whether files changed:"
+          git diff --quiet -- cargo-sources.json node-sources.json || echo "Generated sources have changed"
 
       - uses: docker://ghcr.io/flathub/flatpak-external-data-checker:latest
         name: Recheck and open PR
