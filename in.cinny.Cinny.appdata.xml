@@ -60,9 +60,13 @@
   </screenshots>
 
   <releases>
+      <release version="5.0.3" date="2026-12-17">
+         <url type="details">https://github.com/cinnyapp/cinny-desktop/releases/tag/v5.0.3</url>
+         <description></description>
+      </release>
       <release version="5.0.2" date="2026-12-09">
          <url type="details">https://github.com/cinnyapp/cinny-desktop/releases/tag/v5.0.2</url>
-         <description></description>
+         <description/>
       </release>
       <release version="4.12.8" date="2026-10-25">
          <description/>
