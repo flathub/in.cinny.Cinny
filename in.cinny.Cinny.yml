@@ -57,8 +57,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/cinnyapp/cinny-desktop.git
-        tag: v5.0.2
-        commit: e7ec8104846d648ece1bff9ed54a80c94a1d97af
+        tag: v5.0.3
+        commit: 5fdd07a846e1b03a4165c16f7078d0be503d846c
         x-checker-data:
           type: git
           tag-pattern: ^v((?:\d+.)*\d+)$
